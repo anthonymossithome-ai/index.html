@@ -130,7 +130,35 @@
       button { width: 100%; }
       .result { padding: 23px 18px; }
     }
-  </style>
+  </style
+    .suggestions-panel {
+  display: none;
+  margin-top: 18px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--green-light);
+}
+
+.suggestions-panel.show {
+  display: block;
+  animation: rise .3s ease both;
+}
+
+.suggestions-panel h3 {
+  margin: 0 0 8px;
+  color: var(--green-dark);
+}
+
+.suggestions-panel p,
+.suggestions-panel li {
+  color: #40564b;
+  font-size: 14px;
+}
+
+.suggestions-panel ul {
+  padding-left: 20px;
+}
 </head>
 <body>
   <header class="topbar">
@@ -263,6 +291,7 @@
       <div class="result-actions">
         <button type="button" class="secondary" id="restartButton">Refazer quiz</button>
         <button type="button" id="printButton">Salvar resultado / imprimir</button>
+        <button type="button" class="secondary" id="suggestionsButton"> Sugestões de investimento</button>
       </div>
     </section>
   </main>
