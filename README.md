@@ -1,2 +1,0 @@
-# moda-masculina
-masculin moda
