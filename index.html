@@ -1,1148 +1,1274 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#087443">
-  <title>Perfil Visionário | Descubra seu perfil de investidor</title>
-
-  <style>
-    :root {
-      --green: #087443;
-      --green-dark: #075b36;
-      --green-light: #eaf6ef;
-      --mint: #ccebd8;
-      --ink: #18352a;
-      --muted: #64766d;
-      --line: #dce8e0;
-      --paper: #f5faf6;
-      --white: #fff;
-      --shadow: 0 18px 55px rgba(14,69,43,.09);
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--paper);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
-        BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.55;
-    }
-
-    .topbar {
-      background: var(--white);
-      border-bottom: 1px solid var(--line);
-      padding: 16px 24px;
-    }
-
-    .topbar-inner {
-      max-width: 1080px;
-      margin: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      font-weight: 800;
-      letter-spacing: -.03em;
-    }
-
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      color: white;
-      background: var(--green);
-      font-size: 23px;
-      font-weight: 700;
-    }
-
-    .brand small {
-      display: block;
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-
-    .top-note {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    main {
-      max-width: 1080px;
-      margin: 42px auto 72px;
-      padding: 0 22px;
-    }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      border-radius: 28px;
-      padding: 48px;
-      color: white;
-      background: linear-gradient(120deg,#075b36 0%,#087443 55%,#15945a 100%);
-      box-shadow: var(--shadow);
-    }
-
-    .hero:after {
-      content: "";
-      position: absolute;
-      width: 330px;
-      height: 330px;
-      right: -95px;
-      top: -145px;
-      border: 1px solid rgba(255,255,255,.2);
-      border-radius: 50%;
-      box-shadow: 0 0 0 35px rgba(255,255,255,.045),
-                  0 0 0 75px rgba(255,255,255,.035);
-    }
-
-    .eyebrow {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      opacity: .8;
-    }
-
-    h1 {
-      max-width: 680px;
-      margin: 12px 0 14px;
-      font-size: clamp(34px,5vw,54px);
-      line-height: 1.04;
-      letter-spacing: -.055em;
-    }
-
-    .hero p {
-      max-width: 620px;
-      margin: 0;
-      color: rgba(255,255,255,.86);
-      font-size: 17px;
-    }
-
-    .hero-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 27px;
-    }
-
-    .hero-pills span {
-      border: 1px solid rgba(255,255,255,.28);
-      background: rgba(255,255,255,.1);
-      border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 12px;
-    }
-
-    .intro-row {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 18px;
-      margin: 38px 2px 18px;
-    }
-
-    .intro-row h2 {
-      margin: 0;
-      font-size: 25px;
-      letter-spacing: -.035em;
-    }
-
-    .intro-row p {
-      margin: 5px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .time {
-      color: var(--green);
-      font-size: 13px;
-      font-weight: 750;
-      white-space: nowrap;
-    }
-
-    form {
-      display: grid;
-      gap: 16px;
-    }
-
-    .question {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 24px 26px;
-      box-shadow: 0 5px 20px rgba(14,69,43,.035);
-    }
-
-    .q-heading {
-      display: flex;
-      align-items: flex-start;
-      gap: 13px;
-      margin-bottom: 17px;
-    }
-
-    .q-number {
-      flex: 0 0 34px;
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      border-radius: 11px;
-      background: var(--green-light);
-      color: var(--green);
-      font-size: 13px;
-      font-weight: 850;
-    }
-
-    .q-heading h3 {
-      margin: 2px 0 0;
-      font-size: 17px;
-      letter-spacing: -.02em;
-    }
-
-    .q-heading p {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .options {
-      display: grid;
-      grid-template-columns: repeat(2,minmax(0,1fr));
-      gap: 10px;
-    }
-
-    .option {
-      position: relative;
-      display: block;
-      cursor: pointer;
-    }
-
-    .option input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .option span {
-      min-height: 52px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      color: #40564b;
-      font-size: 14px;
-      transition: .18s ease;
-    }
-
-    .option span:before {
-      content: "";
-      flex: 0 0 16px;
-      width: 16px;
-      height: 16px;
-      border: 1.5px solid #aabbb0;
-      border-radius: 50%;
-      background: white;
-    }
-
-    .option input:checked + span {
-      border-color: var(--green);
-      background: var(--green-light);
-      color: var(--green-dark);
-      font-weight: 700;
-    }
-
-    .option input:checked + span:before {
-      border: 5px solid var(--green);
-    }
-
-    .option input:focus-visible + span {
-      outline: 3px solid #9bd7b4;
-      outline-offset: 2px;
-    }
-
-    .actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 10px 2px;
-    }
-
-    .privacy {
-      max-width: 520px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    button {
-      border: 0;
-      border-radius: 13px;
-      padding: 15px 23px;
-      background: var(--green);
-      color: white;
-      font: inherit;
-      font-weight: 800;
-      cursor: pointer;
-      transition: .18s ease;
-      box-shadow: 0 8px 18px rgba(8,116,67,.18);
-    }
-
-    button:hover {
-      background: var(--green-dark);
-      transform: translateY(-1px);
-    }
-
-    button:focus-visible {
-      outline: 3px solid #9bd7b4;
-      outline-offset: 3px;
-    }
-
-    .error {
-      display: none;
-      padding: 13px 16px;
-      border-radius: 12px;
-      background: #fff2ed;
-      color: #9b3b20;
-      font-size: 14px;
-    }
-
-    .result {
-      display: none;
-      margin-top: 30px;
-      padding: 30px;
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      background: white;
-      box-shadow: var(--shadow);
-      scroll-margin-top: 20px;
-    }
-
-    .result.show {
-      display: block;
-      animation: rise .35s ease both;
-    }
-
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .result-kicker {
-      color: var(--green);
-      font-size: 11px;
-      font-weight: 850;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-    }
-
-    .result h2 {
-      margin: 7px 0 8px;
-      font-size: clamp(28px,4vw,38px);
-      letter-spacing: -.045em;
-    }
-
-    .result-lead {
-      max-width: 760px;
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .result-grid {
-      display: grid;
-      grid-template-columns: repeat(2,minmax(0,1fr));
-      gap: 13px;
-      margin-top: 24px;
-    }
-
-    .result-card {
-      padding: 18px;
-      border-radius: 15px;
-      background: var(--paper);
-    }
-
-    .result-card h3 {
-      margin: 0 0 7px;
-      font-size: 14px;
-    }
-
-    .result-card p,
-    .result-card ul {
-      margin: 0;
-      color: #53675c;
-      font-size: 13px;
-    }
-
-    .result-card ul { padding-left: 18px; }
-
-    .disclaimer {
-      margin: 20px 0 0;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .result-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    .secondary {
-      background: white;
-      color: var(--green);
-      border: 1px solid var(--line);
-      box-shadow: none;
-    }
-
-    .secondary:hover {
-      background: var(--green-light);
-      color: var(--green-dark);
-    }
-
-    .suggestions-panel {
-      display: none;
-      margin-top: 18px;
-      padding: 22px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: var(--green-light);
-    }
-
-    .suggestions-panel.show {
-      display: block;
-      animation: rise .3s ease both;
-    }
-
-    .suggestions-panel h3 {
-      margin: 0 0 8px;
-      color: var(--green-dark);
-    }
-
-    .suggestions-panel p,
-    .suggestions-panel li {
-      color: #40564b;
-      font-size: 14px;
-    }
-
-    .suggestions-panel ul { padding-left: 20px; }
-
-    /* SELETOR DE VALOR */
-
-    .investment-slider-panel {
-      margin-top: 24px;
-      padding: 26px;
-      border: 1px solid #dce8e0;
-      border-radius: 20px;
-      background: #edf7f1;
-    }
-
-    .investment-slider-panel h2 {
-      margin: 0 0 8px;
-      color: #075b3d;
-      font-size: 22px;
-    }
-
-    .investment-slider-panel p {
-      margin: 0;
-      color: #52645b;
-      line-height: 1.6;
-      font-size: 14px;
-    }
-
-    .investment-value {
-      margin: 24px 0;
-      color: #087443;
-      font-size: clamp(30px,5vw,38px);
-      font-weight: 800;
-      letter-spacing: -.04em;
-      font-variant-numeric: tabular-nums;
-    }
-
-    #investmentAmount {
-      display: block;
-      width: 100%;
-      height: 10px;
-      margin: 15px 0;
-      padding: 0;
-      appearance: none;
-      -webkit-appearance: none;
-      background: #c9dfd2;
-      border-radius: 20px;
-      outline: none;
-      cursor: pointer;
-    }
-
-    /* Ponteiro circular - Chrome, Edge e Safari */
-
-    #investmentAmount::-webkit-slider-thumb {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #087443;
-      border: 4px solid white;
-      box-shadow: 0 2px 8px rgba(0,0,0,.22);
-      cursor: grab;
-      transition: transform .15s ease;
-    }
-
-    #investmentAmount::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
-    }
-
-    /* Ponteiro circular - Firefox */
-
-    #investmentAmount::-moz-range-thumb {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #087443;
-      border: 4px solid white;
-      box-shadow: 0 2px 8px rgba(0,0,0,.22);
-      cursor: grab;
-    }
-
-    #investmentAmount:focus-visible {
-      outline: 2px solid #087443;
-      outline-offset: 6px;
-    }
-
-    .slider-labels {
-      display: flex;
-      justify-content: space-between;
-      color: #52645b;
-      font-size: 13px;
-      margin-top: 12px;
-    }
-
-    footer {
-      padding: 25px 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    @media(max-width:680px) {
-      main {
-        margin-top: 22px;
-        padding: 0 14px;
-      }
-
-      .hero {
-        padding: 32px 25px;
-        border-radius: 22px;
-      }
-
-      .hero p { font-size: 15px; }
-
-      .topbar { padding: 12px 15px; }
-      .top-note { display: none; }
-
-      .intro-row {
-        align-items: flex-start;
-        flex-direction: column;
-        margin-top: 28px;
-      }
-
-      .question { padding: 20px 17px; }
-
-      .options,
-      .result-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .actions {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      button { width: 100%; }
-
-      .result { padding: 23px 18px; }
-
-      .result-actions { flex-direction: column; }
-
-      .investment-slider-panel { padding: 21px; }
-    }
-
-    @media print {
-      body { background: white; }
-
-      .topbar,
-      .hero,
-      .intro-row,
-      #quizForm,
-      footer,
-      .result-actions {
-        display: none !important;
-      }
-
-      main {
-        margin: 0;
-        padding: 0;
-      }
-
-      .result {
-        display: block !important;
-        border: 0;
-        box-shadow: none;
-        margin: 0;
-        padding: 0;
-      }
-
-      .suggestions-panel {
-        display: block !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087443">
+<title>Perfil Visionário | Descubra seu perfil de investidor</title>
+
+<style>
+:root {
+  --green:#087443;
+  --dark:#075b36;
+  --light:#eaf6ef;
+  --mint:#ccebd8;
+  --ink:#18352a;
+  --muted:#64766d;
+  --line:#dce8e0;
+  --paper:#f5faf6;
+  --white:#fff;
+  --shadow:0 18px 55px rgba(14,69,43,.09);
+}
+
+* {box-sizing:border-box}
+
+html {scroll-behavior:smooth}
+
+body {
+  margin:0;
+  color:var(--ink);
+  background:var(--paper);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.55;
+}
+
+.topbar {
+  background:white;
+  border-bottom:1px solid var(--line);
+  padding:16px 24px;
+}
+
+.topbar-inner {
+  max-width:1080px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:800;
+}
+
+.brand-mark {
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  color:white;
+  background:var(--green);
+  font-size:23px;
+}
+
+.brand small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+
+.top-note {
+  color:var(--muted);
+  font-size:13px;
+}
+
+main {
+  max-width:1080px;
+  margin:42px auto 72px;
+  padding:0 22px;
+}
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  border-radius:28px;
+  padding:48px;
+  color:white;
+  background:linear-gradient(120deg,#075b36,#087443 55%,#15945a);
+  box-shadow:var(--shadow);
+}
+
+.hero:after {
+  content:"";
+  position:absolute;
+  width:330px;
+  height:330px;
+  right:-95px;
+  top:-145px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:50%;
+  box-shadow:0 0 0 35px rgba(255,255,255,.045),
+  0 0 0 75px rgba(255,255,255,.035);
+}
+
+.eyebrow {
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  opacity:.8;
+}
+
+h1 {
+  max-width:680px;
+  margin:12px 0 14px;
+  font-size:clamp(34px,5vw,54px);
+  line-height:1.04;
+  letter-spacing:-.055em;
+}
+
+.hero p {
+  max-width:620px;
+  color:rgba(255,255,255,.86);
+  font-size:17px;
+}
+
+.hero-pills {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:27px;
+}
+
+.hero-pills span {
+  border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.1);
+  border-radius:999px;
+  padding:7px 12px;
+  font-size:12px;
+}
+
+.intro-row {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:18px;
+  margin:38px 2px 18px;
+}
+
+.intro-row h2 {
+  margin:0;
+  font-size:25px;
+}
+
+.intro-row p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.time {
+  color:var(--green);
+  font-size:13px;
+  font-weight:750;
+}
+
+form {
+  display:grid;
+  gap:16px;
+}
+
+.question {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:24px 26px;
+  box-shadow:0 5px 20px rgba(14,69,43,.035);
+}
+
+.q-heading {
+  display:flex;
+  align-items:flex-start;
+  gap:13px;
+  margin-bottom:17px;
+}
+
+.q-number {
+  flex:0 0 34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  background:var(--light);
+  color:var(--green);
+  font-weight:850;
+}
+
+.q-heading h3 {
+  margin:2px 0 0;
+  font-size:17px;
+}
+
+.q-heading p {
+  margin:4px 0 0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.options {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+.option {
+  position:relative;
+  display:block;
+  cursor:pointer;
+}
+
+.option input {
+  position:absolute;
+  opacity:0;
+}
+
+.option span {
+  min-height:52px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  color:#40564b;
+  font-size:14px;
+  transition:.18s;
+}
+
+.option span:before {
+  content:"";
+  flex:0 0 16px;
+  height:16px;
+  border:1.5px solid #aabbb0;
+  border-radius:50%;
+  background:white;
+}
+
+.option input:checked+span {
+  border-color:var(--green);
+  background:var(--light);
+  color:var(--dark);
+  font-weight:700;
+}
+
+.option input:checked+span:before {
+  border:5px solid var(--green);
+}
+
+.actions {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding:10px 2px;
+}
+
+.privacy {
+  max-width:520px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+button {
+  border:0;
+  border-radius:13px;
+  padding:15px 23px;
+  background:var(--green);
+  color:white;
+  font:inherit;
+  font-weight:800;
+  cursor:pointer;
+  transition:.18s;
+  box-shadow:0 8px 18px rgba(8,116,67,.18);
+}
+
+button:hover {
+  background:var(--dark);
+  transform:translateY(-1px);
+}
+
+.error {
+  display:none;
+  padding:13px 16px;
+  border-radius:12px;
+  background:#fff2ed;
+  color:#9b3b20;
+  font-size:14px;
+}
+
+.result {
+  display:none;
+  margin-top:30px;
+  padding:30px;
+  border:1px solid var(--line);
+  border-radius:24px;
+  background:white;
+  box-shadow:var(--shadow);
+  scroll-margin-top:20px;
+}
+
+.result.show {
+  display:block;
+  animation:rise .35s ease both;
+}
+
+@keyframes rise {
+  from {opacity:0;transform:translateY(12px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.result-kicker {
+  color:var(--green);
+  font-size:11px;
+  font-weight:850;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+
+.result h2 {
+  margin:7px 0 8px;
+  font-size:clamp(28px,4vw,38px);
+}
+
+.result-lead {
+  color:var(--muted);
+}
+
+.result-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  margin-top:24px;
+}
+
+.result-card {
+  padding:18px;
+  border-radius:15px;
+  background:var(--paper);
+}
+
+.result-card h3 {
+  margin:0 0 7px;
+  font-size:14px;
+}
+
+.result-card p,
+.result-card ul {
+  margin:0;
+  color:#53675c;
+  font-size:13px;
+}
+
+.result-card ul {padding-left:18px}
+
+.disclaimer {
+  margin:20px 0 0;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:12px;
+}
+
+.result-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:20px;
+}
+
+.secondary {
+  background:white;
+  color:var(--green);
+  border:1px solid var(--line);
+  box-shadow:none;
+}
+
+.secondary:hover {
+  background:var(--light);
+  color:var(--dark);
+}
+
+.suggestions-panel {
+  display:none;
+  margin-top:18px;
+  padding:22px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--light);
+}
+
+.suggestions-panel.show {display:block}
+
+.suggestions-panel h3 {color:var(--dark)}
+
+.suggestions-panel p,
+.suggestions-panel li {
+  color:#40564b;
+  font-size:14px;
+}
+
+.suggestions-panel ul {padding-left:20px}
+
+/* SELETOR DE VALOR */
+
+.investment-slider-panel {
+  margin-top:30px;
+  padding:28px;
+  border-radius:22px;
+  background:#edf7f1;
+  border:1px solid #dceee2;
+}
+
+.investment-slider-panel h2 {
+  color:var(--dark);
+  margin:0 0 8px;
+  font-size:23px;
+}
+
+.investment-slider-panel p {
+  color:#52645b;
+  line-height:1.6;
+}
+
+.investment-value {
+  font-size:36px;
+  font-weight:850;
+  color:var(--green);
+  margin:24px 0 18px;
+  letter-spacing:-1px;
+}
+
+.slider-container {
+  padding:5px 0;
+}
+
+#investmentAmount {
+  width:100%;
+  height:9px;
+  appearance:none;
+  -webkit-appearance:none;
+  background:#c9dfd2;
+  border-radius:20px;
+  outline:none;
+  cursor:pointer;
+  margin:12px 0;
+}
+
+#investmentAmount::-webkit-slider-thumb {
+  appearance:none;
+  -webkit-appearance:none;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:var(--green);
+  border:4px solid white;
+  box-shadow:0 2px 9px rgba(0,0,0,.22);
+  cursor:grab;
+}
+
+#investmentAmount::-moz-range-thumb {
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:var(--green);
+  border:4px solid white;
+  box-shadow:0 2px 9px rgba(0,0,0,.22);
+  cursor:grab;
+}
+
+.slider-labels {
+  display:flex;
+  justify-content:space-between;
+  color:#52645b;
+  font-size:13px;
+  font-weight:650;
+  margin-top:8px;
+}
+
+.slider-help {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:12px;
+}
+
+/* PROPOSTAS DINÂMICAS */
+
+.proposals {
+  margin-top:28px;
+}
+
+.proposals-heading {
+  margin-bottom:18px;
+}
+
+.proposals-heading h2 {
+  color:var(--dark);
+  margin:0 0 5px;
+  font-size:22px;
+}
+
+.proposals-heading p {
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.proposal-total {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:20px;
+  margin-bottom:15px;
+}
+
+.proposal-total small {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.proposal-total strong {
+  display:block;
+  color:var(--green);
+  font-size:25px;
+  margin-top:4px;
+}
+
+.proposal-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+
+.proposal-card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:20px;
+  transition:.2s;
+}
+
+.proposal-card:hover {
+  border-color:#a8d5b9;
+  transform:translateY(-2px);
+}
+
+.proposal-card h3 {
+  font-size:15px;
+  margin:0 0 5px;
+  color:var(--dark);
+}
+
+.proposal-card .percentage {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.proposal-card .amount {
+  display:block;
+  color:var(--green);
+  font-size:25px;
+  font-weight:850;
+  margin:12px 0 8px;
+}
+
+.proposal-card p {
+  color:#53675c;
+  font-size:13px;
+  margin:0;
+}
+
+.proposal-bar {
+  height:7px;
+  border-radius:20px;
+  background:#e4eee8;
+  overflow:hidden;
+  margin-top:14px;
+}
+
+.proposal-bar span {
+  display:block;
+  height:100%;
+  background:var(--green);
+  border-radius:20px;
+  transition:width .2s;
+}
+
+.proposal-note {
+  margin-top:17px;
+  padding:16px;
+  border-radius:13px;
+  background:#f5faf6;
+  color:#52645b;
+  font-size:12px;
+  line-height:1.6;
+}
+
+footer {
+  padding:25px 20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+@media(max-width:680px) {
+  main {margin-top:22px;padding:0 14px}
+  .hero {padding:32px 25px;border-radius:22px}
+  .hero p {font-size:15px}
+  .topbar {padding:12px 15px}
+  .top-note {display:none}
+  .intro-row {align-items:flex-start;flex-direction:column}
+  .question {padding:20px 17px}
+  .options,.result-grid,.proposal-grid {
+    grid-template-columns:1fr;
+  }
+  .actions {align-items:stretch;flex-direction:column}
+  button {width:100%}
+  .result {padding:23px 18px}
+  .result-actions {flex-direction:column}
+  .investment-slider-panel {padding:21px}
+  .investment-value {font-size:31px}
+}
+
+@media print {
+  .topbar,.hero,.intro-row,#quizForm,footer,.result-actions {
+    display:none!important;
+  }
+  .result {display:block!important}
+}
+</style>
 </head>
 
 <body>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">✳</div>
-        <div>
-          Perfil Visionário
-          <small>Educação financeira</small>
-        </div>
-      </div>
-      <div class="top-note">Conhecer seu perfil é o primeiro passo.</div>
-    </div>
-  </header>
-
-  <main>
-
-    <section class="hero">
-      <div class="eyebrow">Seu jeito de investir começa aqui</div>
-      <h1>Descubra seu perfil de investidor.</h1>
-      <p>Responda com sinceridade e entenda como seus objetivos, seu prazo e sua relação com riscos influenciam suas escolhas financeiras.</p>
-      <div class="hero-pills">
-        <span>● 8 perguntas</span>
-        <span>● Resultado na hora</span>
-        <span>● Leva cerca de 3 minutos</span>
-      </div>
-    </section>
-
-    <div class="intro-row">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">✳</div>
       <div>
-        <h2>Vamos começar?</h2>
-        <p>Escolha uma resposta em cada pergunta. Não existem respostas certas ou erradas.</p>
+        Perfil Visionário
+        <small>Educação financeira</small>
       </div>
-      <div class="time">01 — 08 · Questionário</div>
     </div>
+    <div class="top-note">Conhecer seu perfil é o primeiro passo.</div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="eyebrow">Seu jeito de investir começa aqui</div>
+  <h1>Descubra seu perfil de investidor.</h1>
+  <p>Responda com sinceridade e entenda como seus objetivos, seu prazo e sua relação com riscos influenciam suas escolhas financeiras.</p>
+  <div class="hero-pills">
+    <span>● 8 perguntas</span>
+    <span>● Resultado na hora</span>
+    <span>● Leva cerca de 3 minutos</span>
+  </div>
+</section>
+
+<div class="intro-row">
+  <div>
+    <h2>Vamos começar?</h2>
+    <p>Escolha uma resposta em cada pergunta. Não existem respostas certas ou erradas.</p>
+  </div>
+  <div class="time">01 — 08 · Questionário</div>
+</div>
+
+<form id="quizForm">
+
+<section class="question">
+<div class="q-heading">
+<div class="q-number">01</div>
+<div>
+<h3>Qual é seu principal objetivo ao investir?</h3>
+<p>Pense no que você gostaria de conquistar.</p>
+</div>
+</div>
+<div class="options">
+<label class="option"><input type="radio" name="q1" value="0"><span>Preservar meu dinheiro e ter segurança.</span></label>
+<label class="option"><input type="radio" name="q1" value="1"><span>Construir patrimônio com equilíbrio.</span></label>
+<label class="option"><input type="radio" name="q1" value="2"><span>Fazer meu patrimônio crescer bastante.</span></label>
+<label class="option"><input type="radio" name="q1" value="1"><span>Realizar planos importantes no futuro.</span></label>
+</div>
+</section>
+
+<section class="question">
+<div class="q-heading">
+<div class="q-number">02</div>
+<div>
+<h3>Por quanto tempo pretende deixar esse dinheiro investido?</h3>
+<p>Considere quando você imagina precisar dele.</p>
+</div>
+</div>
+<div class="options">
+<label class="option"><input type="radio" name="q2" value="0"><span>Até 1 ano.</span></label>
+<label class="option"><input type="radio" name="q2" value="1"><span>De 1 a 3 anos.</span></label>
+<label class="option"><input type="radio" name="q2" value="2"><span>De 3 a 5 anos.</span></label>
+<label class="option"><input type="radio" name="q2" value="2"><span>Mais de 5 anos.</span></label>
+</div>
+</section>
+
+<section class="question">
+<div class="q-heading">
+<div class="q-number">03</div>
+<div>
+<h3>Imagine que seus investimentos caiam 10% em pouco tempo. O que você faria?</h3>
+<p>Qual reação mais combina com você?</p>
+</div>
+</div>
+<div class="options">
+<label class="option"><input type="radio" name="q3" value="0"><span>Resgataria para evitar novas perdas.</span></label>
+<label class="option"><input type="radio" name="q3" value="1"><span>Ficaria preocupado, mas avaliaria com calma.</span></label>
+<label class="option"><input type="radio" name="q3" value="2"><span>Manteria o plano e observaria o mercado.</span></label>
+<label class="option"><input type="radio" name="q3" value="2"><span>Aproveitaria para avaliar novas oportunidades.</span></label>
+</div>
+</section>
+
+<section class="question">
+<div class="q-heading">
+<div class="q-number">04</div>
+<div>
+<h3>Como você descreveria sua experiência com investimentos?</h3>
+<p>Considere seu contato com diferentes produtos financeiros.</p>
+</div>
+</div>
+<div class="options">
+<label class="option"><input type="radio" name="q4" value="0"><span>Estou começando agora.</span></label>
+<label class="option"><input type="radio" name="q4" value="1"><span>Conheço o básico e já investi um pouco.</span></label>
+<label class="option"><input type="radio" name="q4" value="2"><span>Tenho experiência com diferentes investimentos.</span></label>
+<label class="option"><input type="radio" name="q4" value="2"><span>Acompanho o mercado e estudo com frequência.</span></label>
+</div>
+</section>
+
+<section class="question">
+<div class="q-heading">
+<div class="q-number">05</div>
+<div>
+<h3>O que é mais importante para você em um investimento?</h3>
+<p>Escolha a característica que mais pesa na sua decisão.</p>
+</div>
+</div>
+<div class="options">
+<label class="option"><input type="radio" name="q5" value="0"><span>Estabilidade e previsibilidade.</span></label>
+<label class="option"><input type="radio" name="q5" value="1"><span>Equilíbrio entre segurança e retorno.</span></label>
+<label class="option"><input type="radio" name="q5" value="2"><span>Potencial de retorno maior no longo prazo.</span></label>
+<label class="option"><input type="radio" name="q5" value="1"><span>Flexibilidade para diferentes objetivos.</span></label>
+</div>
+</section>
+
+<section class="question">
+<div class="q-heading">
+<div class="q-number">06</div>
+<div>
+<h3>Se uma oportunidade oferecer maior retorno, mas também maior risco, você...</h3>
+<p>Pense no quanto estaria confortável em assumir.</p>
+</div>
+</div>
+<div class="options">
+<label class="option"><input type="radio" name="q6" value="0"><span>Preferiria não correr esse risco.</span></label>
+<label class="option"><input type="radio" name="q6" value="1"><span>Investiria uma pequena parte, após avaliar.</span></label>
+<label class="option"><input type="radio" name="q6" value="2"><span>Consideraria investir uma parte relevante.</span></label>
+<label class="option"><input type="radio" name="q6" value="2"><span>Aceitaria oscilações em busca de maior retorno.</span></label>
+</div>
+</section>
+
+<section class="question">
+<div class="q-heading">
+<div class="q-number">07</div>
+<div>
+<h3>Você pode precisar resgatar esse dinheiro antes do planejado?</h3>
+<p>Isso ajuda a entender sua necessidade de liquidez.</p>
+</div>
+</div>
+<div class="options">
+<label class="option"><input type="radio" name="q7" value="0"><span>Sim, posso precisar a qualquer momento.</span></label>
+<label class="option"><input type="radio" name="q7" value="0"><span>Talvez, em até 1 ano.</span></label>
+<label class="option"><input type="radio" name="q7" value="1"><span>É pouco provável nos próximos anos.</span></label>
+<label class="option"><input type="radio" name="q7" value="2"><span>Não, esse dinheiro é para objetivos distantes.</span></label>
+</div>
+</section>
+
+<section class="question">
+<div class="q-heading">
+<div class="q-number">08</div>
+<div>
+<h3>Como você se sentiria se seus investimentos variassem bastante ao longo do caminho?</h3>
+<p>Oscilações podem acontecer, especialmente em investimentos de maior risco.</p>
+</div>
+</div>
+<div class="options">
+<label class="option"><input type="radio" name="q8" value="0"><span>Isso tiraria minha tranquilidade.</span></label>
+<label class="option"><input type="radio" name="q8" value="1"><span>Eu toleraria pequenas oscilações.</span></label>
+<label class="option"><input type="radio" name="q8" value="2"><span>Entendo que faz parte e consigo lidar.</span></label>
+<label class="option"><input type="radio" name="q8" value="2"><span>Estou confortável com oscilações maiores.</span></label>
+</div>
+</section>
+
+<div class="error" id="errorMessage" role="alert">
+Responda às 8 perguntas para descobrir seu resultado.
+</div>
+
+<div class="actions">
+<div class="privacy">Suas respostas são processadas nesta página e não são enviadas para um servidor.</div>
+<button type="submit">Descobrir meu perfil →</button>
+</div>
+
+</form>
+
+<section class="result" id="result" aria-live="polite" tabindex="-1">
+
+<div class="result-kicker">Seu resultado</div>
+<h2 id="profileTitle">Seu perfil</h2>
+<p class="result-lead" id="profileDescription"></p>
+
+<div class="result-grid">
+<article class="result-card">
+<h3>Seu jeito de investir</h3>
+<p id="characteristics"></p>
+</article>
+
+<article class="result-card">
+<h3>Possibilidades para conhecer</h3>
+<p id="possibilities"></p>
+</article>
+
+<article class="result-card">
+<h3>Pontos de atenção</h3>
+<p id="risks"></p>
+</article>
+
+<article class="result-card">
+<h3>Próximos passos</h3>
+<ul id="nextSteps"></ul>
+</article>
+</div>
+
+<p class="disclaimer">
+Este quiz é educativo e apresenta uma indicação simplificada, não uma análise oficial de suitability nem uma recomendação de investimento. Produtos, riscos, prazos e condições variam. Para decisões reais, converse com seu responsável e com um profissional habilitado da instituição financeira.
+</p>
+
+<div class="result-actions">
+<button type="button" class="secondary" id="suggestionsButton" aria-expanded="false">Sugestões para conhecer</button>
+<button type="button" class="secondary" id="restartButton">Refazer quiz</button>
+<button type="button" id="printButton">Imprimir resultado</button>
+</div>
+
+<div class="suggestions-panel" id="suggestionsPanel">
+<h3 id="suggestionTitle">Sugestões para conhecer</h3>
+<p id="suggestionDescription"></p>
+<ul id="suggestionList"></ul>
+<p><strong>Importante:</strong> são temas para aprender, não recomendações para comprar ou aplicar dinheiro.</p>
+</div>
+
+<!-- SELETOR DE DINHEIRO -->
+
+<div class="investment-slider-panel">
+
+<h2>Quanto você deseja investir?</h2>
+
+<p>
+Escolha um valor para visualizar exemplos educativos
+de distribuição do dinheiro.
+</p>
+
+<div class="investment-value" id="investmentValue">
+R$ 0,00
+</div>
+
+<div class="slider-container">
+<input
+type="range"
+id="investmentAmount"
+min="0"
+max="10000"
+step="10"
+value="0"
+aria-label="Escolha o valor em reais"
+>
+</div>
+
+<div class="slider-labels">
+<span>R$ 0</span>
+<span>R$ 10.000</span>
+</div>
+
+<div class="slider-help">
+Arraste o ponteiro para escolher o valor desejado.
+</div>
+
+</div>
+
+<!-- PROPOSTAS AUTOMÁTICAS -->
+
+<div class="proposals" id="proposals">
+
+<div class="proposals-heading">
+<h2>Possibilidades para seu valor</h2>
+<p id="proposalDescription">
+Escolha um valor no ponteiro para visualizar as simulações.
+</p>
+</div>
+
+<div class="proposal-total">
+<small>Valor selecionado</small>
+<strong id="proposalTotal">R$ 0,00</strong>
+</div>
+
+<div class="proposal-grid" id="proposalGrid">
+</div>
+
+<div class="proposal-note" id="proposalNote">
+As simulações são exemplos educativos. Não representam produtos disponíveis, rentabilidade garantida ou recomendações de aplicação.
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+Perfil Visionário · Conteúdo educativo sobre planejamento financeiro
+</footer>
+
+<script>
+
+const form = document.getElementById('quizForm');
+const errorMessage = document.getElementById('errorMessage');
+const result = document.getElementById('result');
+
+let currentProfileKey = '';
+
+const money = value => value.toLocaleString('pt-BR',{
+  style:'currency',
+  currency:'BRL'
+});
+
+const profiles = {
+
+conservative: {
+  title:'Perfil Conservador',
+  description:'Você tende a priorizar a segurança e a previsibilidade. Ter tranquilidade e acesso ao dinheiro quando precisar são fatores importantes nas suas decisões.',
+  characteristics:'Seu foco costuma estar na preservação do patrimônio, na estabilidade e em entender bem onde o dinheiro está aplicado antes de investir.',
+  possibilities:'Você pode estudar alternativas de renda fixa, como produtos pós-fixados e títulos com prazos compatíveis com seus objetivos. Compare liquidez, garantias, custos e riscos.',
+  risks:'Mesmo investimentos considerados mais conservadores têm riscos, como crédito, liquidez e os efeitos da inflação.',
+  steps:[
+    'Organize uma reserva de emergência com liquidez adequada.',
+    'Defina quando poderá precisar de cada valor.',
+    'Compare taxas, prazos, liquidez e condições.'
+  ]
+},
+
+moderate: {
+  title:'Perfil Moderado',
+  description:'Você busca equilíbrio: valoriza a segurança, mas aceita algum nível de oscilação para tentar alcançar resultados melhores no médio e longo prazo.',
+  characteristics:'Seu perfil combina planejamento e diversificação. Você tende a considerar diferentes alternativas, desde que os riscos façam sentido para seus objetivos.',
+  possibilities:'Vale conhecer uma combinação de renda fixa e, conforme seu conhecimento e tolerância, fundos ou outros ativos com diferentes níveis de risco.',
+  risks:'A parcela de maior risco pode oscilar e apresentar perdas. É importante evitar decisões impulsivas.',
+  steps:[
+    'Separe a reserva de emergência dos investimentos futuros.',
+    'Distribua os investimentos de acordo com prazo e tolerância a perdas.',
+    'Revise sua estratégia periodicamente.'
+  ]
+},
+
+bold: {
+  title:'Perfil Arrojado',
+  description:'Você demonstra maior disposição para lidar com oscilações em busca de potencial de retorno no longo prazo.',
+  characteristics:'Você tende a aceitar riscos mais elevados e a pensar em horizontes maiores, sem perder de vista seus objetivos.',
+  possibilities:'Você pode estudar, além da renda fixa, fundos e ativos de renda variável. Entenda o funcionamento, os custos e os riscos.',
+  risks:'A possibilidade de retornos maiores vem acompanhada de chance de perdas relevantes, inclusive do capital investido.',
+  steps:[
+    'Mantenha uma reserva de emergência fora de ativos voláteis.',
+    'Estude cada produto e seus riscos.',
+    'Diversifique e mantenha uma estratégia coerente com seus prazos.'
+  ]
+}
+
+};
+
+const educationalSuggestions = {
+
+conservative:[
+'Tesouro Selic: entenda títulos públicos pós-fixados.',
+'CDB: conheça os títulos emitidos por bancos.',
+'Liquidez: aprenda sobre prazos de resgate.',
+'Inflação: entenda como afeta o poder de compra.'
+],
+
+moderate:[
+'Renda fixa: compare diferentes modalidades.',
+'Fundos de investimento: entenda funcionamento e taxas.',
+'Diversificação: estude como distribuir riscos.',
+'Horizonte de tempo: entenda a importância dos prazos.'
+],
+
+bold:[
+'Ações: entenda a participação em empresas.',
+'ETFs: conheça fundos negociados em bolsa.',
+'Volatilidade: estude as oscilações dos preços.',
+'Diversificação: entenda os riscos de concentração.'
+]
+
+};
+
+/* QUESTIONÁRIO */
+
+form.addEventListener('submit',function(event){
+
+event.preventDefault();
+
+const answers=[];
+
+for(let i=1;i<=8;i++){
+
+const selected=form.querySelector(`input[name="q${i}"]:checked`);
+
+if(!selected){
+errorMessage.style.display='block';
+form.querySelector(`input[name="q${i}"]`).focus();
+return;
+}
+
+answers.push(Number(selected.value));
+
+}
+
+errorMessage.style.display='none';
+
+const score=answers.reduce((total,value)=>total+value,0);
+
+currentProfileKey=score<=5?'conservative':score<=11?'moderate':'bold';
+
+const profile=profiles[currentProfileKey];
+
+document.getElementById('profileTitle').textContent=profile.title;
+document.getElementById('profileDescription').textContent=profile.description;
+document.getElementById('characteristics').textContent=profile.characteristics;
+document.getElementById('possibilities').textContent=profile.possibilities;
+document.getElementById('risks').textContent=profile.risks;
+
+const list=document.getElementById('nextSteps');
+list.replaceChildren();
+
+profile.steps.forEach(step=>{
+const item=document.createElement('li');
+item.textContent=step;
+list.appendChild(item);
+});
+
+document.getElementById('suggestionsPanel').classList.remove('show');
+document.getElementById('suggestionsButton').setAttribute('aria-expanded','false');
+
+result.classList.add('show');
+
+updateProposals();
+
+result.focus();
+result.scrollIntoView({behavior:'smooth',block:'start'});
+
+});
+
+/* SUGESTÕES EDUCATIVAS */
+
+document.getElementById('suggestionsButton').addEventListener('click',()=>{
+
+const list=document.getElementById('suggestionList');
+list.replaceChildren();
+
+educationalSuggestions[currentProfileKey].forEach(text=>{
+const item=document.createElement('li');
+item.textContent=text;
+list.appendChild(item);
+});
+
+const panel=document.getElementById('suggestionsPanel');
+const isOpen=panel.classList.toggle('show');
+
+document.getElementById('suggestionsButton').setAttribute('aria-expanded',String(isOpen));
+
+});
+
+/* DISTRIBUIÇÕES EDUCATIVAS */
+
+const distributions = {
+
+conservative:[
+{
+name:'Segurança e previsibilidade',
+percentage:70,
+description:'Exemplo de parcela destinada ao estudo de alternativas de renda fixa e estabilidade.'
+},
+{
+name:'Liquidez e reserva',
+percentage:20,
+description:'Exemplo de parcela voltada à compreensão de alternativas com acesso ao dinheiro.'
+},
+{
+name:'Conhecimento e diversificação',
+percentage:10,
+description:'Exemplo de parcela para estudar outras modalidades e seus riscos.'
+}
+],
+
+moderate:[
+{
+name:'Renda fixa',
+percentage:50,
+description:'Exemplo de parcela destinada ao estudo de alternativas de renda fixa.'
+},
+{
+name:'Diversificação',
+percentage:30,
+description:'Exemplo de parcela para conhecer diferentes classes de ativos.'
+},
+{
+name:'Crescimento de longo prazo',
+percentage:20,
+description:'Exemplo de parcela para estudar alternativas com maior oscilação.'
+}
+],
+
+bold:[
+{
+name:'Base de segurança',
+percentage:30,
+description:'Exemplo de parcela destinada a alternativas de menor oscilação.'
+},
+{
+name:'Diversificação',
+percentage:30,
+description:'Exemplo de parcela para estudar diferentes modalidades.'
+},
+{
+name:'Potencial de crescimento',
+percentage:40,
+description:'Exemplo de parcela para conhecer ativos com maior volatilidade e risco.'
+}
+]
+
+};
 
-    <form id="quizForm">
-
-      <section class="question">
-        <div class="q-heading">
-          <div class="q-number">01</div>
-          <div>
-            <h3>Qual é seu principal objetivo ao investir?</h3>
-            <p>Pense no que você gostaria de conquistar.</p>
-          </div>
-        </div>
-        <div class="options">
-          <label class="option"><input type="radio" name="q1" value="0"><span>Preservar meu dinheiro e ter segurança.</span></label>
-          <label class="option"><input type="radio" name="q1" value="1"><span>Construir patrimônio com equilíbrio.</span></label>
-          <label class="option"><input type="radio" name="q1" value="2"><span>Fazer meu patrimônio crescer bastante.</span></label>
-          <label class="option"><input type="radio" name="q1" value="1"><span>Realizar planos importantes no futuro.</span></label>
-        </div>
-      </section>
-
-      <section class="question">
-        <div class="q-heading">
-          <div class="q-number">02</div>
-          <div>
-            <h3>Por quanto tempo pretende deixar esse dinheiro investido?</h3>
-            <p>Considere quando você imagina precisar dele.</p>
-          </div>
-        </div>
-        <div class="options">
-          <label class="option"><input type="radio" name="q2" value="0"><span>Até 1 ano.</span></label>
-          <label class="option"><input type="radio" name="q2" value="1"><span>De 1 a 3 anos.</span></label>
-          <label class="option"><input type="radio" name="q2" value="2"><span>De 3 a 5 anos.</span></label>
-          <label class="option"><input type="radio" name="q2" value="2"><span>Mais de 5 anos.</span></label>
-        </div>
-      </section>
-
-      <section class="question">
-        <div class="q-heading">
-          <div class="q-number">03</div>
-          <div>
-            <h3>Imagine que seus investimentos caiam 10% em pouco tempo. O que você faria?</h3>
-            <p>Qual reação mais combina com você?</p>
-          </div>
-        </div>
-        <div class="options">
-          <label class="option"><input type="radio" name="q3" value="0"><span>Resgataria para evitar novas perdas.</span></label>
-          <label class="option"><input type="radio" name="q3" value="1"><span>Ficaria preocupado, mas avaliaria com calma.</span></label>
-          <label class="option"><input type="radio" name="q3" value="2"><span>Manteria o plano e observaria o mercado.</span></label>
-          <label class="option"><input type="radio" name="q3" value="2"><span>Aproveitaria para avaliar novas oportunidades.</span></label>
-        </div>
-      </section>
-
-      <section class="question">
-        <div class="q-heading">
-          <div class="q-number">04</div>
-          <div>
-            <h3>Como você descreveria sua experiência com investimentos?</h3>
-            <p>Considere seu contato com diferentes produtos financeiros.</p>
-          </div>
-        </div>
-        <div class="options">
-          <label class="option"><input type="radio" name="q4" value="0"><span>Estou começando agora.</span></label>
-          <label class="option"><input type="radio" name="q4" value="1"><span>Conheço o básico e já investi um pouco.</span></label>
-          <label class="option"><input type="radio" name="q4" value="2"><span>Tenho experiência com diferentes investimentos.</span></label>
-          <label class="option"><input type="radio" name="q4" value="2"><span>Acompanho o mercado e estudo com frequência.</span></label>
-        </div>
-      </section>
-
-      <section class="question">
-        <div class="q-heading">
-          <div class="q-number">05</div>
-          <div>
-            <h3>O que é mais importante para você em um investimento?</h3>
-            <p>Escolha a característica que mais pesa na sua decisão.</p>
-          </div>
-        </div>
-        <div class="options">
-          <label class="option"><input type="radio" name="q5" value="0"><span>Estabilidade e previsibilidade.</span></label>
-          <label class="option"><input type="radio" name="q5" value="1"><span>Equilíbrio entre segurança e retorno.</span></label>
-          <label class="option"><input type="radio" name="q5" value="2"><span>Potencial de retorno maior no longo prazo.</span></label>
-          <label class="option"><input type="radio" name="q5" value="1"><span>Flexibilidade para diferentes objetivos.</span></label>
-        </div>
-      </section>
-
-      <section class="question">
-        <div class="q-heading">
-          <div class="q-number">06</div>
-          <div>
-            <h3>Se uma oportunidade oferecer maior retorno, mas também maior risco, você...</h3>
-            <p>Pense no quanto estaria confortável em assumir.</p>
-          </div>
-        </div>
-        <div class="options">
-          <label class="option"><input type="radio" name="q6" value="0"><span>Preferiria não correr esse risco.</span></label>
-          <label class="option"><input type="radio" name="q6" value="1"><span>Investiria uma pequena parte, após avaliar.</span></label>
-          <label class="option"><input type="radio" name="q6" value="2"><span>Consideraria investir uma parte relevante.</span></label>
-          <label class="option"><input type="radio" name="q6" value="2"><span>Aceitaria oscilações em busca de maior retorno.</span></label>
-        </div>
-      </section>
-
-      <section class="question">
-        <div class="q-heading">
-          <div class="q-number">07</div>
-          <div>
-            <h3>Você pode precisar resgatar esse dinheiro antes do planejado?</h3>
-            <p>Isso ajuda a entender sua necessidade de liquidez.</p>
-          </div>
-        </div>
-        <div class="options">
-          <label class="option"><input type="radio" name="q7" value="0"><span>Sim, posso precisar a qualquer momento.</span></label>
-          <label class="option"><input type="radio" name="q7" value="0"><span>Talvez, em até 1 ano.</span></label>
-          <label class="option"><input type="radio" name="q7" value="1"><span>É pouco provável nos próximos anos.</span></label>
-          <label class="option"><input type="radio" name="q7" value="2"><span>Não, esse dinheiro é para objetivos distantes.</span></label>
-        </div>
-      </section>
-
-      <section class="question">
-        <div class="q-heading">
-          <div class="q-number">08</div>
-          <div>
-            <h3>Como você se sentiria se seus investimentos variassem bastante ao longo do caminho?</h3>
-            <p>Oscilações podem acontecer, especialmente em investimentos de maior risco.</p>
-          </div>
-        </div>
-        <div class="options">
-          <label class="option"><input type="radio" name="q8" value="0"><span>Isso tiraria minha tranquilidade.</span></label>
-          <label class="option"><input type="radio" name="q8" value="1"><span>Eu toleraria pequenas oscilações.</span></label>
-          <label class="option"><input type="radio" name="q8" value="2"><span>Entendo que faz parte e consigo lidar.</span></label>
-          <label class="option"><input type="radio" name="q8" value="2"><span>Estou confortável com oscilações maiores.</span></label>
-        </div>
-      </section>
-
-      <div class="error" id="errorMessage" role="alert">
-        Responda às 8 perguntas para descobrir seu resultado.
-      </div>
-
-      <div class="actions">
-        <div class="privacy">
-          Suas respostas são processadas nesta página e não são enviadas para um servidor.
-        </div>
-        <button type="submit">
-          Descobrir meu perfil <span aria-hidden="true">→</span>
-        </button>
-      </div>
-    </form>
-
-    <section class="result" id="result" aria-live="polite" tabindex="-1">
-
-      <div class="result-kicker">Seu resultado</div>
-      <h2 id="profileTitle">Seu perfil</h2>
-      <p class="result-lead" id="profileDescription"></p>
-
-      <div class="result-grid">
-        <article class="result-card">
-          <h3>Seu jeito de investir</h3>
-          <p id="characteristics"></p>
-        </article>
-
-        <article class="result-card">
-          <h3>Possibilidades para conhecer</h3>
-          <p id="possibilities"></p>
-        </article>
-
-        <article class="result-card">
-          <h3>Pontos de atenção</h3>
-          <p id="risks"></p>
-        </article>
-
-        <article class="result-card">
-          <h3>Próximos passos</h3>
-          <ul id="nextSteps"></ul>
-        </article>
-      </div>
-
-      <p class="disclaimer">
-        Este quiz é educativo e apresenta uma indicação simplificada,
-        não uma análise oficial de suitability nem uma recomendação
-        de investimento. Produtos, riscos, prazos e condições variam.
-        O resultado não considera sua situação financeira completa.
-        Para decisões reais, converse com seu responsável e com um
-        profissional habilitado da instituição financeira.
-      </p>
-
-      <div class="result-actions">
-        <button type="button" class="secondary"
-          id="suggestionsButton"
-          aria-expanded="false"
-          aria-controls="suggestionsPanel">
-          Sugestões para conhecer
-        </button>
-
-        <button type="button" class="secondary" id="restartButton">
-          Refazer quiz
-        </button>
-
-        <button type="button" id="printButton">
-          Imprimir resultado
-        </button>
-      </div>
-
-      <div class="suggestions-panel" id="suggestionsPanel">
-        <h3 id="suggestionTitle">Sugestões para conhecer</h3>
-        <p id="suggestionDescription"></p>
-        <ul id="suggestionList"></ul>
-        <p>
-          <strong>Importante:</strong> são temas para aprender,
-          não recomendações para comprar ou aplicar dinheiro.
-          Todo investimento envolve condições e riscos que precisam
-          ser compreendidos.
-        </p>
-      </div>
-
-      <!-- SELETOR DE VALOR -->
-
-      <div class="investment-slider-panel">
-        <h2>Quanto você deseja investir?</h2>
-
-        <p>
-          Escolha um valor para conhecer melhor
-          as possibilidades de investimento.
-        </p>
-
-        <div class="investment-value"
-          id="investmentValue"
-          aria-live="polite">
-          R$ 0,00
-        </div>
-
-        <input
-          type="range"
-          id="investmentAmount"
-          min="0"
-          max="10000"
-          step="100"
-          value="0"
-          aria-label="Escolha um valor entre zero e dez mil reais"
-        >
-
-        <div class="slider-labels">
-          <span>R$ 0</span>
-          <span>R$ 10.000</span>
-        </div>
-      </div>
-
-    </section>
-  </main>
-
-  <footer>
-    Perfil Visionário · Conteúdo educativo sobre planejamento financeiro
-  </footer>
-
-  <script>
-    const form = document.getElementById('quizForm');
-    const errorMessage = document.getElementById('errorMessage');
-    const result = document.getElementById('result');
-
-    let currentProfileKey = '';
-
-    const profiles = {
-      conservative: {
-        title: 'Perfil Conservador',
-        description: 'Você tende a priorizar a segurança e a previsibilidade. Ter tranquilidade e acesso ao dinheiro quando precisar são fatores importantes nas suas decisões.',
-        characteristics: 'Seu foco costuma estar na preservação do patrimônio, na estabilidade e em entender bem onde o dinheiro está aplicado antes de investir.',
-        possibilities: 'Você pode estudar alternativas de renda fixa, como produtos pós-fixados e títulos com prazos compatíveis com seus objetivos. Compare liquidez, garantias, custos e riscos de crédito.',
-        risks: 'Mesmo investimentos considerados mais conservadores têm riscos, como crédito, liquidez e os efeitos da inflação. Resgates antecipados também podem afetar o resultado.',
-        steps: [
-          'Organize uma reserva de emergência com liquidez adequada.',
-          'Defina quando poderá precisar de cada valor.',
-          'Compare taxas, prazos, liquidez e condições antes de aplicar.'
-        ]
-      },
-
-      moderate: {
-        title: 'Perfil Moderado',
-        description: 'Você busca equilíbrio: valoriza a segurança, mas aceita algum nível de oscilação para tentar alcançar resultados melhores no médio e longo prazo.',
-        characteristics: 'Seu perfil combina planejamento e diversificação. Você tende a considerar diferentes alternativas, desde que os riscos façam sentido para seus objetivos.',
-        possibilities: 'Vale conhecer uma combinação de renda fixa e, conforme seu conhecimento e tolerância, fundos ou outros ativos com diferentes níveis de risco. Diversificação não elimina perdas.',
-        risks: 'A parcela de maior risco pode oscilar e apresentar perdas. É importante evitar decisões impulsivas e manter uma reserva para necessidades de curto prazo.',
-        steps: [
-          'Separe a reserva de emergência dos investimentos de objetivos futuros.',
-          'Distribua os investimentos de acordo com prazo e tolerância a perdas.',
-          'Revise a carteira periodicamente, sem reagir a cada oscilação.'
-        ]
-      },
-
-      bold: {
-        title: 'Perfil Arrojado',
-        description: 'Você demonstra maior disposição para lidar com oscilações em busca de potencial de retorno no longo prazo. Conhecimento, disciplina e planejamento são especialmente importantes.',
-        characteristics: 'Você tende a aceitar riscos mais elevados e a pensar em horizontes maiores, sem perder de vista seus objetivos e sua capacidade real de suportar perdas.',
-        possibilities: 'Você pode estudar, além da renda fixa, fundos e ativos de renda variável. Entenda o funcionamento, os custos, a volatilidade e os riscos de cada alternativa antes de investir.',
-        risks: 'A possibilidade de retornos maiores vem acompanhada de chance de perdas relevantes, inclusive do capital investido. Resultados passados não garantem resultados futuros.',
-        steps: [
-          'Mantenha uma reserva de emergência fora de ativos voláteis.',
-          'Estude cada produto e estabeleça limites de exposição ao risco.',
-          'Diversifique e mantenha uma estratégia coerente com seus prazos.'
-        ]
-      }
-    };
-
-    const educationalSuggestions = {
-      conservative: {
-        title: 'Conheça conceitos ligados à segurança e à liquidez',
-        description: 'Seu resultado aponta preferência por previsibilidade. Para aprender mais, explore estes assuntos:',
-        items: [
-          'Tesouro Selic: entenda o que são títulos públicos pós-fixados e como seus preços e condições funcionam.',
-          'CDB: conheça os títulos emitidos por bancos, os riscos de crédito e as regras de proteção aplicáveis.',
-          'Liquidez: aprenda a diferença entre um recurso disponível rapidamente e outro com prazo de resgate.',
-          'Inflação: entenda como a alta dos preços afeta o poder de compra ao longo do tempo.'
-        ]
-      },
-
-      moderate: {
-        title: 'Conheça conceitos ligados ao equilíbrio e à diversificação',
-        description: 'Seu resultado aponta interesse em equilibrar previsibilidade e potencial de crescimento. Estes temas ajudam a entender as diferenças entre alternativas:',
-        items: [
-          'Renda fixa: compare títulos prefixados, pós-fixados e atrelados à inflação em termos de funcionamento e riscos.',
-          'Fundos de investimento: entenda como funcionam, quem toma as decisões e quais taxas podem existir.',
-          'Diversificação: aprenda como distribuir riscos entre diferentes tipos de ativos, lembrando que isso não elimina perdas.',
-          'Horizonte de tempo: estude como prazos e objetivos influenciam a compreensão dos riscos.'
-        ]
-      },
-
-      bold: {
-        title: 'Conheça conceitos ligados à volatilidade e à renda variável',
-        description: 'Seu resultado aponta maior tolerância declarada a oscilações. Antes de considerar qualquer decisão, é importante compreender estes temas:',
-        items: [
-          'Ações: entenda o que significa ter participação em uma empresa e por que os preços podem variar bastante.',
-          'ETFs: conheça fundos negociados em bolsa que buscam acompanhar índices ou estratégias de mercado.',
-          'Volatilidade: estude as oscilações de preços e a possibilidade de perdas, inclusive significativas.',
-          'Diversificação: entenda por que concentração em poucos ativos pode aumentar os riscos.'
-        ]
-      }
-    };
-
-    /* CÁLCULO DO PERFIL */
-
-    form.addEventListener('submit', function(event) {
-      event.preventDefault();
-
-      const answers = [];
-
-      for (let i = 1; i <= 8; i++) {
-        const selected = form.querySelector(
-          `input[name="q${i}"]:checked`
-        );
-
-        if (!selected) {
-          errorMessage.style.display = 'block';
-          form.querySelector(`input[name="q${i}"]`).focus();
-          return;
-        }
-
-        answers.push(Number(selected.value));
-      }
-
-      errorMessage.style.display = 'none';
-
-      const score = answers.reduce(
-        (total, value) => total + value, 0
-      );
-
-      // Faixas educativas:
-      // 0–5 conservador, 6–11 moderado, 12–16 arrojado.
-
-      currentProfileKey =
-        score <= 5 ? 'conservative' :
-        score <= 11 ? 'moderate' : 'bold';
-
-      const profile = profiles[currentProfileKey];
-
-      document.getElementById('profileTitle').textContent = profile.title;
-      document.getElementById('profileDescription').textContent = profile.description;
-      document.getElementById('characteristics').textContent = profile.characteristics;
-      document.getElementById('possibilities').textContent = profile.possibilities;
-      document.getElementById('risks').textContent = profile.risks;
-
-      const list = document.getElementById('nextSteps');
-      list.replaceChildren();
-
-      profile.steps.forEach(step => {
-        const item = document.createElement('li');
-        item.textContent = step;
-        list.appendChild(item);
-      });
-
-      const panel = document.getElementById('suggestionsPanel');
-
-      panel.classList.remove('show');
-
-      document.getElementById('suggestionsButton')
-        .setAttribute('aria-expanded', 'false');
-
-      result.classList.add('show');
-      result.focus();
-
-      result.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
-    });
-
-    /* SUGESTÕES EDUCATIVAS */
-
-    document.getElementById('suggestionsButton')
-      .addEventListener('click', () => {
-
-        const suggestion = educationalSuggestions[currentProfileKey];
-
-        if (!suggestion) return;
-
-        document.getElementById('suggestionTitle').textContent = suggestion.title;
-
-        document.getElementById('suggestionDescription').textContent = suggestion.description;
-
-        const list = document.getElementById('suggestionList');
-        list.replaceChildren();
-
-        suggestion.items.forEach(text => {
-          const item = document.createElement('li');
-          item.textContent = text;
-          list.appendChild(item);
-        });
-
-        const panel = document.getElementById('suggestionsPanel');
-
-        const isOpen = panel.classList.toggle('show');
-
-        document.getElementById('suggestionsButton')
-          .setAttribute('aria-expanded', String(isOpen));
-
-        if (isOpen) {
-          panel.scrollIntoView({
-            behavior: 'smooth',
-            block: 'nearest'
-          });
-        }
-      });
-
-    /* SELETOR DE VALOR */
-
-    const investmentAmount = document.getElementById('investmentAmount');
-    const investmentValue = document.getElementById('investmentValue');
-
-    investmentAmount.addEventListener('input', function() {
-      const value = Number(this.value);
-
-      investmentValue.textContent = value.toLocaleString('pt-BR', {
-        style: 'currency',
-        currency: 'BRL'
-      });
-    });
-
-    /* REFAZER QUIZ */
-
-    document.getElementById('restartButton')
-      .addEventListener('click', () => {
-
-        form.reset();
-
-        result.classList.remove('show');
-
-        document.getElementById('suggestionsPanel')
-          .classList.remove('show');
-
-        document.getElementById('suggestionsButton')
-          .setAttribute('aria-expanded', 'false');
-
-        currentProfileKey = '';
-
-        errorMessage.style.display = 'none';
-
-        // Volta o seletor para zero.
-
-        investmentAmount.value = 0;
-        investmentValue.textContent = (0).toLocaleString('pt-BR', {
-          style: 'currency',
-          currency: 'BRL'
-        });
-
-        form.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
-      });
-
-    /* IMPRIMIR RESULTADO */
-
-    document.getElementById('printButton')
-      .addEventListener('click', () => window.print());
-
-  </script>
+/* CÁLCULO AUTOMÁTICO DO PONTEIRO */
+
+const investmentAmount=document.getElementById('investmentAmount');
+const investmentValue=document.getElementById('investmentValue');
+
+function updateProposals(){
+
+if(!currentProfileKey)return;
+
+const amount=Number(investmentAmount.value);
+
+investmentValue.textContent=money(amount);
+
+document.getElementById('proposalTotal').textContent=money(amount);
+
+const description=document.getElementById('proposalDescription');
+
+const grid=document.getElementById('proposalGrid');
+
+grid.replaceChildren();
+
+if(amount===0){
+
+description.textContent='Escolha um valor acima de zero para visualizar as simulações educativas.';
+
+return;
+
+}
+
+description.textContent=
+`Confira exemplos de distribuição considerando o valor de ${money(amount)} e seu ${profiles[currentProfileKey].title.toLowerCase()}.`;
+
+const selectedDistribution=distributions[currentProfileKey];
+
+selectedDistribution.forEach(proposal=>{
+
+const calculatedAmount=amount*(proposal.percentage/100);
+
+const card=document.createElement('article');
+
+card.className='proposal-card';
+
+const heading=document.createElement('h3');
+heading.textContent=proposal.name;
+
+const percentage=document.createElement('div');
+percentage.className='percentage';
+percentage.textContent=proposal.percentage+'% do valor selecionado';
+
+const value=document.createElement('strong');
+value.className='amount';
+value.textContent=money(calculatedAmount);
+
+const detail=document.createElement('p');
+detail.textContent=proposal.description;
+
+const bar=document.createElement('div');
+bar.className='proposal-bar';
+
+const progress=document.createElement('span');
+progress.style.width=proposal.percentage+'%';
+
+bar.appendChild(progress);
+
+card.appendChild(heading);
+card.appendChild(percentage);
+card.appendChild(value);
+card.appendChild(detail);
+card.appendChild(bar);
+
+grid.appendChild(card);
+
+});
+
+}
+
+investmentAmount.addEventListener('input',updateProposals);
+
+/* REINICIAR */
+
+document.getElementById('restartButton').addEventListener('click',()=>{
+
+form.reset();
+
+result.classList.remove('show');
+
+document.getElementById('suggestionsPanel').classList.remove('show');
+
+document.getElementById('suggestionsButton').setAttribute('aria-expanded','false');
+
+currentProfileKey='';
+
+investmentAmount.value=0;
+
+investmentValue.textContent=money(0);
+
+document.getElementById('proposalTotal').textContent=money(0);
+
+document.getElementById('proposalDescription').textContent='Escolha um valor no ponteiro para visualizar as simulações.';
+
+document.getElementById('proposalGrid').replaceChildren();
+
+errorMessage.style.display='none';
+
+form.scrollIntoView({behavior:'smooth',block:'start'});
+
+});
+
+/* IMPRESSÃO */
+
+document.getElementById('printButton').addEventListener('click',()=>{
+window.print();
+});
+
+</script>
 
 </body>
 </html>
