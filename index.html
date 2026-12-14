@@ -6,6 +6,43 @@
   <meta name="theme-color" content="#087443">
   <title>Perfil Visionário | Descubra seu perfil de investidor</title>
   <style>
+    .investment-slider-panel {
+  background: #edf7f1;
+  border-radius: 22px;
+  padding: 28px;
+  margin-top: 30px;
+}
+
+.investment-slider-panel h2 {
+  color: #075b3d;
+  margin-bottom: 12px;
+}
+
+.investment-slider-panel p {
+  color: #52645b;
+  line-height: 1.6;
+}
+
+.investment-value {
+  font-size: 32px;
+  font-weight: bold;
+  color: #087443;
+  margin: 25px 0;
+}
+
+#investmentAmount {
+  width: 100%;
+  accent-color: #087443;
+  cursor: pointer;
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  color: #52645b;
+  font-size: 14px;
+  margin-top: 10px;
+}
     :root {
       --green:#087443; --green-dark:#075b36; --green-light:#eaf6ef;
       --mint:#ccebd8; --ink:#18352a; --muted:#64766d; --line:#dce8e0;
@@ -215,6 +252,32 @@
         <ul id="suggestionList"></ul>
         <p><strong>Importante:</strong> são temas para aprender, não recomendações para comprar ou aplicar dinheiro. Todo investimento envolve condições e riscos que precisam ser compreendidos.</p>
       </div>
+      <div class="investment-slider-panel">
+  <h2>Quanto você deseja investir?</h2>
+
+  <p>
+    Escolha um valor para conhecer melhor
+    as possibilidades de investimento.
+  </p>
+
+  <div class="investment-value" id="investmentValue">
+    R$ 0,00
+  </div>
+
+  <input
+    type="range"
+    id="investmentAmount"
+    min="0"
+    max="10000"
+    step="100"
+    value="0"
+  >
+
+  <div class="slider-labels">
+    <span>R$ 0</span>
+    <span>R$ 10.000</span>
+  </div>
+</div>
     </section>
   </main>
   <footer>Perfil Visionário · Conteúdo educativo sobre planejamento financeiro</footer>
@@ -354,5 +417,24 @@
 
     document.getElementById('printButton').addEventListener('click',()=>window.print());
   </script>
+  const investmentAmount = document.getElementById(
+  "investmentAmount"
+);
+
+const investmentValue = document.getElementById(
+  "investmentValue"
+);
+
+investmentAmount.addEventListener("input", function () {
+  const value = Number(this.value);
+
+  investmentValue.textContent = value.toLocaleString(
+    "pt-BR",
+    {
+      style: "currency",
+      currency: "BRL"
+    }
+  );
+});
 </body>
 </html>
