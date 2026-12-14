@@ -31,9 +31,50 @@
 }
 
 #investmentAmount {
+  #investmentAmount {
   width: 100%;
-  accent-color: #087443;
+  height: 10px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: #c9dfd2;
+  border-radius: 20px;
+  outline: none;
   cursor: pointer;
+  margin: 15px 0;
+}
+
+/* Ponteiro para Chrome e Edge */
+#investmentAmount::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #087443;
+  border: 4px solid white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+  cursor: grab;
+  transition: transform 0.15s ease;
+}
+
+#investmentAmount::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* Ponteiro para Firefox */
+#investmentAmount::-moz-range-thumb {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #087443;
+  border: 4px solid white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+  cursor: grab;
+}
+
+#investmentAmount:focus-visible {
+  outline: 2px solid #087443;
+  outline-offset: 5px;
 }
 
 .slider-labels {
